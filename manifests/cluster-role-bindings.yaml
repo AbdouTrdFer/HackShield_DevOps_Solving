@@ -1,0 +1,38 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: frontend-namespace-viewer-binding
+subjects:
+- kind: ServiceAccount
+  name: frontend-service-account
+  namespace: ecommerce-prod
+roleRef:
+  kind: ClusterRole
+  name: cluster-namespace-viewer
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ci-runner-token-manager-binding
+subjects:
+- kind: ServiceAccount
+  name: ci-pipeline-runner
+  namespace: staging-tools
+roleRef:
+  kind: ClusterRole
+  name: secure-token-manager
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: deployment-service-impersonator-binding
+subjects:
+- kind: ServiceAccount
+  name: deployment-service
+  namespace: shared-ci
+roleRef:
+  kind: ClusterRole
+  name: deployment-impersonator
+  apiGroup: rbac.authorization.k8s.io
